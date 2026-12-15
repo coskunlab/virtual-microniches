@@ -1,0 +1,12 @@
+# Niches from the frozen 2D model's predicted lipid images. Nothing tuned:
+# model = if_replication recipe (K = 8, ensemble from the frozen config), niche pipeline = niches_condition.
+experiment: niches_predicted
+replication_config: config/experiments/if_replication.yaml
+condition_config: config/experiments/niches_condition.yaml
+reference_condition_run: outputs/runs/niches_condition/20261111_194305_centred
+reference_specific_run: outputs/runs/niche_specific/20261111_194430_centred
+seeds: [0, 1, 2]                 # seed 0 decides
+amp: true                        # bfloat16 training (same accuracy)
+rho_min: 0.5
+n_boot: 2000
+alpha: 0.05

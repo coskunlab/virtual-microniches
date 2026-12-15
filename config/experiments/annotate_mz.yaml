@@ -1,0 +1,8 @@
+# Putative m/z annotation (MSI level 3, mass match only) for the 3D DESI datasets.
+# Both: Thermo Exactive, negative mode (Oetjen et al. 2015 / MTBLS176; MTBLS282). No annotations in either study.
+experiment: annotate_mz
+database: LIPIDS                 # LIPID MAPS REST moverz
+ions: [M-H, M.Cl, M-H-H2O]       # M-H-H2O queried as Neutral at mz + H + H2O
+datasets:
+  human_crc_desi3d: {tol_da: 0.01}           # channel m/z binned (~0.01 Da steps; e.g. 281.2436 vs FA 18:1 281.2486)
+  human_livermet_desi3d: {tol_da: 0.01}      # channel m/z binned at ~0.01 Da

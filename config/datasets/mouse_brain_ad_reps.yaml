@@ -1,0 +1,23 @@
+name: mouse_brain_ad_reps
+dims: 2
+description: MALDI-IHC 19-channel panel, AD mouse brain replicates
+channels: config/channels/mouse_brain_ad_reps.tsv
+msi:
+  file: maldi_ihc_resized_affine_downsampled.tif
+  um_per_px: 20.0
+guide:
+  file: fluorescence.tif
+  channels: [MBP, Histone H2A.X]   # verified: ch0 vs MSI MBP r=0.89, ch1 vs H2A.X r=0.48
+  um_per_px: 2.6
+  dual_label:
+    MBP: "MBP Dual-Labeled"
+    Histone H2A.X: "Histone H2A.X Dual-Labeled"
+nuclei:
+  processed: nuclei_mesmer.tif      # data/processed/<ds>/<sample>/, built by scripts/02_segment_nuclei.py
+masks:
+  mbp: mbp_mask_binary.tif
+tissue_border: tissue_border.csv
+samples:
+  rep1: {condition: AD}
+  rep2: {condition: AD}
+  rep3: {condition: AD}

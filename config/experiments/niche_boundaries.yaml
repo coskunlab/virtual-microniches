@@ -1,0 +1,6 @@
+# Cell-level sharpness of lipid-niche boundaries, mouse brains.
+experiment: niche_boundaries
+condition_run: outputs/runs/niches_condition/20261111_194305_centred
+min_boundary_um: 200
+max_dist_um: 100
+bin_um: 5

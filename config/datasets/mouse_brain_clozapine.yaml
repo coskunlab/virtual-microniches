@@ -1,0 +1,24 @@
+name: mouse_brain_clozapine
+dims: 2
+description: MALDI lipids + MALDI-IHC (separate acquisitions, co-registered onto one grid), clozapine dose series
+channels: config/channels/mouse_brain_clozapine.tsv
+msi:
+  file: maldi_ihc_maldi_concat_resized_affine_downsampled.tif
+  um_per_px: 20.0
+guide:
+  file: fluorescence.tif
+  channels: [NF-L, Histone H2A.X]   # ch0 = NF-L (vs MSI NEFL r=0.45-0.57, vs MBP 0.09-0.30)
+  um_per_px: 2.6
+  dual_label:
+    NF-L: "NEFL"
+    Histone H2A.X: "Histone H2A.X"
+  dual_label_unreliable: [Histone H2A.X]   # IF vs MSI r=0.02-0.09: not used as sub-pixel ground truth
+nuclei:
+  processed: nuclei_mesmer.tif      # data/processed/<ds>/<sample>/, built by scripts/02_segment_nuclei.py
+masks:
+  mbp: mbp_mask_binary.tif
+tissue_border: tissue_border.csv
+samples:
+  dose0: {condition: none, dose: 0}
+  dose_low: {condition: low, dose: 1}
+  dose_high: {condition: high, dose: 2}

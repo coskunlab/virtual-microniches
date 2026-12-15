@@ -1,0 +1,20 @@
+# Cell types per lipid niche, human CRC.
+experiment: niche_celltypes
+dataset: human_crc_imc
+input_modality: lipid
+sigma_px: 2
+pca_dims: 20
+K: [6, 8, 12, 16]
+stability_seeds: 5
+fit_max_pixels: 60000
+min_cells: 50
+enrich_log2: 1.0
+min_patients: 2
+groups:
+  Cancer cells: [Ki67-Cancercells, Ki67+cancercells]
+  Fibroblasts: [Fibroblasts]
+  Vessels: [Vessels]
+  T cells: [CD4+Tcells, CD8+Tcells, Tregs]
+  B and plasma cells: [CD138+PlasmaBcells, CD138-PlasmaBcells]
+  Myeloid cells: [CD163+CD204+HLADR+macrophages, CD163+CD204+HLADR+monocytes, Other_myeloid, Other_monocytes, Granulocytes, HLADR+Dendritic_cells, Other_macrophages, HLADR+monocytes, CD11c+Dendritic_cells, CD11c+HLADR+CD163+CD204+macrophages, CD204+macrophages]
+  Other cells: [ILC, CD57+cells]

@@ -1,0 +1,17 @@
+# Showcases 1-2: 3D niches and 2D-vs-3D sampling.
+experiment: niches_3d
+datasets: [human_crc_desi3d, human_livermet_desi3d]
+tic_floor: 0.1
+merge_tol_da: 0.025      # merge m/z bins closer than this
+border_band_px: 2        # excluded from fits (rim niche)
+sigma_xy_px: 1             # gauss3d setting chosen most often by the held-out-section run (both datasets)
+sigma_z_rel: 1.0           # x median section spacing
+z_cutoff_sigma: 3          # sections beyond 3 sigma_z get no weight
+pca_dims: 20
+K: [6, 8, 12, 16, 24]      # chosen by stability on the 3D fit; same K for every comparison
+stability_seeds: 5
+seeds: [0, 1, 2]
+fit_max_pixels: 60000
+n_sections_recovery: [1, 2, 4, 8]   # plus all
+missed_frac: 0.01          # niche "present" in a section if >= 1 % of its pixels
+n_markers: 5

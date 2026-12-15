@@ -1,0 +1,29 @@
+name: mouse_brain_ad_triomic
+dims: 2
+description: Tri-omic MALDI (lipids + MALDI-IHC proteins + transcripts) on one acquisition, AD vs WT mouse brain
+channels: config/channels/mouse_brain_ad_triomic.tsv
+msi:
+  file: maldi_resized_affine_downsampled.tif
+  um_per_px: 20.0
+guide:
+  file: fluorescence.tif
+  channels: [NF-L, Histone H3]   # verified: ch0 vs MSI NF-L r=0.64-0.74; ch1 = nuclear
+  um_per_px: 2.6
+  dual_label:          # IF channel -> MALDI-IHC channel measuring the same target (sub-pixel ground truth)
+    NF-L: "NF-L (Neurofilament Light)"
+    Histone H3: "Histone H3"
+nuclei:
+  processed: nuclei_mesmer.tif      # data/processed/<ds>/<sample>/, built by scripts/02_segment_nuclei.py
+masks:
+  mbp: mbp_mask_binary.tif
+tissue_border: tissue_border.csv
+samples:
+  ad1:
+    condition: AD
+    regions:   # zoom regions = interesting areas, unnamed (µm from image origin, top-left + side)
+      - {row_um: 1000, col_um: 1000, size_um: 1000}
+      - {row_um: 1200, col_um: 5000, size_um: 1000}
+      - {row_um: 2000, col_um: 8900, size_um: 1000}
+      - {row_um: 3400, col_um: 7400, size_um: 1000}
+  ad2: {condition: AD}
+  wt1: {condition: WT}

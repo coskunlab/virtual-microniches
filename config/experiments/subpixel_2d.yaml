@@ -1,0 +1,21 @@
+# Sub-pixel output on dual-labelled targets.
+# Development on mouse_brain_ad_reps only; `model` is frozen before the single test run on mouse_brain_ad_he.
+experiment: subpixel_2d
+nuclear_prior_sigma_px: 2
+crops: {n: 4, size_px: 512, min_tissue: 0.95, seed: 0}      # same crop rule for every sub-pixel test
+bands_px: [[0, 1], [1, 3], [3, 8], [8, 30]]                 # 2.6 µm px: 0-3, 3-8, 8-21, 21-78 µm
+shuffle_block_px: 64
+seed: 0
+dev:
+  dataset: mouse_brain_ad_reps
+  samples: [rep1, rep2, rep3]
+  grid:
+    - {}
+    - {smooth: 0.1}
+    - {factor: 4}
+    - {depth: 8}
+test:
+  dataset: mouse_brain_ad_he
+  samples: [ad, wt]
+model: {factor: 8, width: 64, depth: 8, smooth: 0.0, crop: 64, batch: 16, steps: 2000, lr: 0.001, weight_decay: 0.0001}   # frozen = dev variant v3
+display: {niches: 6}                 # outlines only (k-means on the 17 other proteins of the measured section)

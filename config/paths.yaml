@@ -1,0 +1,4 @@
+# Relative paths are resolved against the project root.
+data_raw: data/raw
+data_processed: data/processed
+outputs: outputs

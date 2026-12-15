@@ -1,0 +1,4 @@
+# Niche-specific vs tissue-wide readout shifts. No refit.
+experiment: niche_specific
+condition_run: outputs/runs/niches_condition/20261208_225110_one_rule_centred
+headline_composition_sd: 0.25

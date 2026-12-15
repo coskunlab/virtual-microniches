@@ -1,0 +1,19 @@
+# Python 3.12; PyTorch 2.5 with CUDA 12.1
+torch
+numpy
+scipy
+scikit-learn
+scikit-image
+pandas
+statsmodels
+matplotlib
+seaborn
+tifffile
+h5py
+opencv-python
+pillow
+pyyaml
+requests
+openpyxl
+igraph
+leidenalg

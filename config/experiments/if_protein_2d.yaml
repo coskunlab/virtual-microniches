@@ -1,0 +1,24 @@
+# Immunofluorescence -> MALDI-IHC protein panel in unseen samples.
+# Development on mouse_brain_ad_reps only; `model` is frozen before the single test run on mouse_brain_ad_he.
+experiment: if_protein_2d
+guide_channels: [0, 1]               # MBP, H2A.X IF (their dual-labelled MSI channels are never targets)
+exclude_targets: ["MBP Dual-Labeled", "Histone H2A.X Dual-Labeled"]
+nuclear_prior_sigma_px: 2
+subpixel: 8                          # IF sub-pixels per MSI pixel along each axis (space-to-depth)
+guide_sigmas_px: [0, 2, 6, 16]
+msi_sigmas_px: [2, 4, 8, 16]
+val_holdout: {frac: 0.1, block: 8, seed: 101}
+dev:
+  dataset: mouse_brain_ad_reps
+  samples: [rep1, rep2, rep3]
+  grid:
+    - {}
+    - {K: 1}
+    - {width: 32}
+    - {ensemble: 3}
+    - {K: 1, ensemble: 3}
+test:
+  dataset: mouse_brain_ad_he
+  samples: [ad, wt]
+  seeds: [0, 1, 2]
+model: {K: 1, ensemble: 3, width: 64, dropout: 0.1, crop: 96, batch: 16, steps: 3000, lr: 0.001, weight_decay: 0.0001, val_every: 200}   # frozen

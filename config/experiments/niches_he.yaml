@@ -1,0 +1,11 @@
+# 3D niches vs hand-drawn H&E annotations and stain features.
+experiment: niches_he
+niches_run:                 # empty = latest niches_3d/*_corrected
+datasets: [human_crc_desi3d, human_livermet_desi3d]
+edge_px: 3                  # edge-niche rule
+edge_frac: 0.5
+n_shifts: 500
+min_shift_frac: 0.2
+seed: 0
+boundary_px: 5
+min_boundary_px: 20         # shared boundary pixels per niche pair (per dataset) for a profile

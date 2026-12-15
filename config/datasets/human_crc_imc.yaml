@@ -1,0 +1,23 @@
+name: human_crc_imc
+dims: 2
+description: Human colorectal cancer, MALDI-MSI (112 lipids) + IMC (50 ch) guide + per-cell phenotypes
+channels: config/channels/human_crc_imc.tsv
+msi:
+  file: maldi_cropped.tif
+  um_per_px: 5.0
+guide:
+  file: imc_cropped.tif
+  channels_file: config/channels/human_crc_imc_guide.tsv
+  default_channels: [CD45, DNA1, Vimentin, Keratin]   # resolved by name against the guide table
+  um_per_px: 1.0
+nuclei:
+  mask: cell_mask_cropped.tif        # whole-cell labels; ids match IMC_phenotype_files rows
+phenotypes: IMC_phenotype_files/{phenotype_file}   # one label per line, line i = cell id i (1-based) in the cell mask
+tissue_border: null                  # cropped ROIs: no tissue masking
+samples:
+  tissue_a_01: {patient: A, phenotype_file: TissueA_01.csv}
+  tissue_a_02: {patient: A, phenotype_file: TissueA_02.csv}
+  tissue_b_01: {patient: B, phenotype_file: TissueB_01.csv}
+  tissue_b_02: {patient: B, phenotype_file: TissueB_02.csv}
+  tissue_c_01: {patient: C, phenotype_file: TissueC_01.csv}
+  tissue_c_02: {patient: C, phenotype_file: TissueC_02.csv}

@@ -1,0 +1,17 @@
+name: human_crc_desi3d
+dims: 3
+description: Human colorectal adenocarcinoma, 3D DESI-MSI, 26 serial sections + H&E (Oetjen et al. 2015, GigaDB 100131)
+channels: config/channels/human_crc_desi3d.tsv
+msi:
+  file: lowres_stack.tif
+  um_per_px: 100.0
+guide:
+  file: guide.tif                    # H&E RGB
+  um_per_px: null                    # derived from meta.json bounding boxes
+section_meta: meta.json              # z_position_um per section (the 10 um cutting step)
+z_scale: 10                          # every tenth section imaged -> 100 um apart (Oetjen 2015)
+registration: registration/transforms.json          # between H&E images
+masks:
+  stroma: stroma_mask.tif
+tissue_border: tissue_border.csv
+samples: {glob: "s??"}               # sections, z order from meta.json

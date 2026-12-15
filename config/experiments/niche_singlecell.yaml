@@ -1,0 +1,10 @@
+# Single-cell features within lipid niches. No refit.
+experiment: niche_singlecell
+condition_run: outputs/runs/niches_condition/20261111_194305_centred
+area_um2: [10, 400]
+ring_px: [1, 3]
+min_nuclei: 200
+headline_rel: 0.10
+validation_marker:
+  mouse_brain_ad_triomic: NeuN
+  mouse_brain_clozapine: NeuN/RBFOX3

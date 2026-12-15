@@ -1,0 +1,16 @@
+# Continuous 3D reconstruction + metabolite tracking in z.
+# Field = gauss3d (validated by heldout_section_3d) evaluated on a fine output grid for display / tracking only.
+experiment: reconstruct_3d
+datasets: [human_crc_desi3d, human_livermet_desi3d]
+tic_floor: 0.1
+merge_tol_da: 0.025
+border_band_px: 3          # z-smoothness computed on interior pixels only (edge ions excluded)
+sigma_xy_px: 1
+sigma_z_rel: 1.0
+z_cutoff_sigma: 3
+grid_xy_um: 100.0          # = MSI pixel; no xy upsampling
+grid_z_um: 10.0
+min_support: 0.5
+niches_run: outputs/runs/niches_3d/20261111_194022_corrected   # markers from showcase 1
+n_z_varying: 6             # most z-smooth spatial patterns, + top-1 marker per niche
+annotate_run: outputs/runs/annotate_mz/20261111_194150_full   # putative labels; 13C isotope peaks excluded from picks

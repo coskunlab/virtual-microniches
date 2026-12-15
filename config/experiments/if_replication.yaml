@@ -1,0 +1,24 @@
+# Replication of the frozen IF recipe. Nothing here is tuned: the model
+# settings come from `frozen_from`; only the dataset entries (channels, targets, exclusions) differ.
+experiment: if_replication
+frozen_from: config/experiments/if_protein_2d.yaml
+main_K: 8                            # niche version as the main model
+seeds: [0, 1, 2]
+datasets:
+  mouse_brain_clozapine:
+    samples: [dose0, dose_low, dose_high]
+    target_modalities: [lipid, protein]
+    exclude_targets: ["NEFL", "Histone H2A.X"]           # imaged by the IF (NF-L, H2A.X)
+  mouse_brain_ad_triomic:
+    samples: [ad1, ad2, wt1]
+    target_modalities: [lipid, protein, transcript]
+    exclude_targets: ["NF-L (Neurofilament Light)", "Histone H3"]   # imaged by the IF (NF-L, Histone H3)
+  human_crc_imc:                                         # IMC -> MALDI lipids, leave one patient out
+    samples: [tissue_a_01, tissue_a_02, tissue_b_01, tissue_b_02, tissue_c_01, tissue_c_02]
+    target_modalities: [lipid]
+    exclude_targets: []
+    guide_channels: [CD45, DNA1, Vimentin, Keratin]   # dataset default guide channels
+    subpixel: 5                                        # IMC 1 um, MALDI 5 um
+    fold_by: patient
+    main_K: 1                                          # frozen recipe
+    variant_K: 8                                       # descriptive

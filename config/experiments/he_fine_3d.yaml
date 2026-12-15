@@ -1,0 +1,27 @@
+# Fine-resolution H&E-guided 3D reconstruction. Development on colorectal
+# only; `model` is frozen before a single test run on the liver metastasis.
+experiment: he_fine_3d
+tic_floor: 0.1
+min_weight: 0.5
+gauss3d: {sigma_xy_px: [0, 0.5, 1], sigma_z_rel: [0.5, 1, 2]}
+max_inner: 8
+base_cutoff_sigma: 4
+K_niches: 8
+val_holdout: {frac: 0.1, block: 8, seed: 101}       # late fusion: pixel blocks for the H&E net early stopping (2D recipe)
+he_net: {K: 1, width: 64, dropout: 0.1, crop: 48, batch: 16, steps: 1500, lr: 0.001, weight_decay: 0.0001, val_every: 100, amp: true}
+dev:
+  dataset: human_crc_desi3d
+  gap_factors: [1, 2, 5]
+  grid:
+    - {}                          # 0: default
+    - {use_he: false}             # 1: no-H&E ablation
+    - {m: 0}                      # 2: no neighbour channels (gauss3d + H&E only)
+    - {width: 64}                 # 3: wider
+    - {R: 4}                      # 4: coarser H&E sub-pixels
+    - {fusion: late}              # 5: H&E-only U-Net blended with gauss3d, weight learned per channel
+    - {fusion: late, ensemble: 3} # 6: v5 averaged over 3 networks (seeds 0-2)
+test:
+  dataset: human_livermet_desi3d
+  gap_factors: [1, 2, 5]   # 5 = 500 um spacing
+  seeds: [0, 1, 2]
+model: {m: 1, R: 8, width: 32, dropout: 0.1, steps: 800, batch: 4, lr: 0.001, weight_decay: 0.0001, n_val: 3, val_every: 50, use_he: true, fusion: late, ensemble: 3}   # frozen = dev variant 6

@@ -1,0 +1,33 @@
+# Showcases 3-4: niche shifts between conditions (descriptive, n = 1 tissue
+# per condition; AD has 2). Niches from lipids only; protein / transcript are held-out readouts.
+experiment: niches_condition
+datasets:
+  mouse_brain_ad_triomic:
+    samples: [ad1, ad2, wt1]
+    group: {ad1: AD, ad2: AD, wt1: WT}
+    reference: WT
+  mouse_brain_clozapine:
+    samples: [dose0, dose_low, dose_high]
+    group: {dose0: dose0, dose_low: dose_low, dose_high: dose_high}
+    reference: dose0
+input_modality: lipid
+readout_scaling: none          # proteins / transcripts log1p only; absent = lipid TIC factor
+sigma_px: 2
+pca_dims: 20
+K: [6, 8, 12, 16, 24]          # by stability on the pooled fit
+stability_seeds: 5
+fit_max_pixels: 60000
+block_px: 10                   # permutation unit: 10 x 10 MSI-pixel blocks
+n_perm: 2000
+no_readout_z: -3.0             # niche flagged if median readout z < this
+min_niche_px: 100              # composition compared only with >= 100 niche px in both tissues
+headline_abundance: 0.02       # |diff| in fraction (AD: both replicates; clozapine: high vs dose0, monotonic)
+headline_composition_sd: 0.25
+exclude_targets: ["NF-L (Neurofilament Light)", "NEFL", "MBP", "MBP Dual-Labeled", "Histone H3", "Histone H2A.X", "Histone H2A.X Dual-Labeled", "Histone H2A.x"]
+cell_features:
+  density_sigmas_px: [2, 6, 16]
+  channels: {mouse_brain_ad_triomic: [1], mouse_brain_clozapine: [1]}
+center_per_tissue: true        # per-tissue median centring of lipid features before the pooled fit
+min_niche_frac: 0.01           # comparable niche: >= 1 % of every tissue and not a border niche
+border_px: 3
+border_frac: 0.5

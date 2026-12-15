@@ -1,0 +1,226 @@
+index	name	modality	mz
+0	GLUT1 (SLC2A1)	protein	
+1	CD98	protein	
+2	Iba-1	protein	
+3	NF-L (Neurofilament Light)	protein	
+4	NCAM1 (CD56)	protein	
+5	Rab7	protein	
+6	GFAP	protein	
+7	LC3A	protein	
+8	HLA-DR	protein	
+9	Nicastrin	protein	
+10	SNCA (a-Synuclein)	protein	
+11	Cathepsin D	protein	
+12	FN1 (Fibronectin)	protein	
+13	CD44	protein	
+14	B-Actin	protein	
+15	CD68	protein	
+16	Vimentin	protein	
+17	H3K4me2	protein	
+18	NeuN	protein	
+19	MMP9	protein	
+20	H3K27me3	protein	
+21	Caveolin-1	protein	
+22	Synaptophysin	protein	
+23	AKT (pan)	protein	
+24	PVALB	transcript	
+25	GFAP	transcript	
+26	CD11b	protein	
+27	Chromogranin A	protein	
+28	Synapsin I	protein	
+29	GLUT1 (SLC2A1)	transcript	
+30	APP	transcript	
+31	PVALB (Parvalbumin)	protein	
+32	Histone H3	protein	
+33	SNCA	transcript	
+34	CTSD	transcript	
+35	TUB3	transcript	
+36	NEFH	transcript	
+37	a/B-Synuclein	protein	
+38	APP	protein	
+39	pTau-(Thr205)	protein	
+40	Amyloid-B42	protein	
+41	LPE 20:0	lipid	508.3429
+42	LPE 22:6	lipid	524.2807
+43	LPE 24:6	lipid	552.3108
+44	LPI 18:0	lipid	599.3228
+45	CerP 34:1;O2	lipid	616.4737
+46	CerP 34:0;O2	lipid	618.4879
+47	HexCer 30:1;O2	lipid	642.4895
+48	CerP 36:1;O2	lipid	644.5051
+49	PA 32:1	lipid	645.4533
+50	PA 32:0	lipid	647.4686
+51	HexCer 32:1;O2	lipid	670.5211
+52	CerP 38:1;O2	lipid	672.5361
+53	PA 34:0	lipid	675.4988
+54	PE O-32:0	lipid	676.5018
+55	PA O-36:2	lipid	685.5207
+56	CerPE 36:1;O2	lipid	687.5477
+57	PE 32:0	lipid	690.5110
+58	PA 36:4	lipid	695.4688
+59	PE O-34:4	lipid	696.4726
+60	PA 36:3	lipid	697.4824
+61	PE O-34:2	lipid	700.5326
+62	CerP 40:1;O2	lipid	700.5674
+63	PA 36:1	lipid	701.5157
+64	PE O-34:1	lipid	702.5151
+65	CerPE 38:2;O2	lipid	713.5633
+66	PE 34:2	lipid	714.5116
+67	CerPE 38:1;O2	lipid	715.5791
+68	PE 34:0	lipid	718.5423
+69	PA 38:6	lipid	719.4692
+70	PE O-36:6	lipid	720.4720
+71	PA 38:5	lipid	721.4835
+72	PE O-36:5	lipid	722.5164
+73	PA 38:4	lipid	723.5008
+74	PE O-36:4	lipid	724.5050
+75	PA 38:3	lipid	725.5171
+76	PE O-36:3	lipid	726.5475
+77	CerP 42:2;O2	lipid	726.5840
+78	CerPE 38:3;O3	lipid	727.5870
+79	PE O-36:2	lipid	728.5623
+80	CerP 42:1;O2	lipid	728.5983
+81	CerPE 38:2;O3	lipid	729.5658
+82	PE O-36:1	lipid	730.5766
+83	PE O-36:0	lipid	732.5578
+84	PE 36:4	lipid	738.5116
+85	PI O-28:0	lipid	739.5138
+86	PE 36:3	lipid	740.5249
+87	HexCer 36:2;O3	lipid	740.5628
+88	PE 36:2	lipid	742.5430
+89	HexCer 36:1;O3	lipid	742.5847
+90	CerPE 40:1;O2	lipid	743.6100
+91	PE 36:1	lipid	744.5581
+92	PA 40:7	lipid	745.4849
+93	PE O-38:7	lipid	746.5171
+94	PE 36:0	lipid	746.5723
+95	PA 40:6	lipid	747.5018
+96	PE O-38:6	lipid	748.5067
+97	PE O-38:5	lipid	750.5472
+98	PA 40:4	lipid	751.5497
+99	PE O-38:4	lipid	752.5611
+100	HexCer 38:2;O2	lipid	752.5993
+101	PE O-38:3	lipid	754.5787
+102	PE O-38:2	lipid	756.5933
+103	CerPE 40:2;O3	lipid	757.6105
+104	PS 34:1	lipid	760.5202
+105	PE 38:6	lipid	762.5117
+106	PI O-30:2	lipid	763.5154
+107	PE 38:4	lipid	766.5425
+108	PA O-42:2	lipid	769.6267
+109	PE 38:2	lipid	770.5736
+110	HexCer 38:1;O3	lipid	770.6180
+111	PA O-42:1	lipid	771.6323
+112	PE O-40:8	lipid	772.5321
+113	PE 38:1	lipid	772.5893
+114	PE O-40:7	lipid	774.5474
+115	PG 36:1	lipid	775.5508
+116	PE O-40:6	lipid	776.5619
+117	PE O-40:5	lipid	778.5779
+118	PA 42:4	lipid	779.5817
+119	PE O-40:4	lipid	780.5910
+120	HexCer 40:2;O2	lipid	780.6388
+121	PE O-40:3	lipid	782.6104
+122	HexCer 40:1;O2	lipid	782.6540
+123	PE O-40:2	lipid	784.6290
+124	PS 36:2	lipid	786.5326
+125	HexCer 38:1;O4	lipid	786.6057
+126	PS 36:1	lipid	788.5456
+127	PE 40:6	lipid	790.5428
+128	PA 44:12	lipid	791.4681
+129	PE 40:4	lipid	794.5730
+130	PI O-32:0	lipid	795.5792
+131	PG 38:4	lipid	797.5387
+132	PE 40:2	lipid	798.6053
+133	HexCer 40:1;O3	lipid	798.6510
+134	PE 40:1	lipid	800.6202
+135	PS 38:6	lipid	806.5023
+136	SHexCer 36:1;O2	lipid	806.5479
+137	PS 38:5	lipid	808.5152
+138	HexCer 42:2;O2	lipid	808.6708
+139	PI 32:0	lipid	809.5228
+140	PS 38:4	lipid	810.5312
+141	PE O-42:3	lipid	810.6497
+142	HexCer 42:1;O2	lipid	810.6843
+143	PS 38:3	lipid	812.5446
+144	PE O-42:2	lipid	812.6656
+145	PS 38:2	lipid	814.5630
+146	PE 42:7	lipid	816.5586
+147	PS 38:1	lipid	816.5782
+148	FA 44:3;O11	lipid	817.5635
+149	PG O-40:1	lipid	817.6825
+150	PE 42:6	lipid	818.5739
+151	PI O-34:2	lipid	819.5771
+152	PE 42:5	lipid	820.5877
+153	PI O-34:1	lipid	821.5490
+154	SHexCer 36:1;O3	lipid	822.5447
+155	PE 42:4	lipid	822.6031
+156	PG 40:5	lipid	823.5545
+157	HexCer 36:1;O	lipid	824.6656
+158	PS 40:10	lipid	826.5038
+159	HexCer 42:1;O3	lipid	826.6804
+160	PS O-40:2	lipid	828.6057
+161	PG 40:2	lipid	829.5814
+162	PG 40:1	lipid	831.5697
+163	PS 40:7	lipid	832.5173
+164	Hex2Cer 32:1;O2	lipid	832.5734
+165	PS 40:6	lipid	834.5325
+166	SHexCer 38:1;O2	lipid	834.5802
+167	Hex2Cer 32:0;O2	lipid	834.6263
+168	PI 34:1	lipid	835.5344
+169	PS 40:5	lipid	836.5392
+170	PI 34:0	lipid	837.5537
+171	PS 40:4	lipid	838.5606
+172	PS 40:2	lipid	842.5947
+173	PE 44:7	lipid	844.5912
+174	PS 40:1	lipid	844.6085
+175	SHexCer 38:1;O3	lipid	850.5757
+176	PG 42:5	lipid	851.5820
+177	PS O-42:3	lipid	854.6099
+178	PI 36:4	lipid	857.5217
+179	PG 42:2	lipid	857.5826
+180	PS 42:8	lipid	858.5236
+181	Hex2Cer 34:1;O2	lipid	860.5985
+182	SHexCer 40:1;O2	lipid	862.6116
+183	PI 36:1	lipid	863.5677
+184	PS 42:5	lipid	864.5776
+185	IPC 40:0;O2	lipid	864.6258
+186	PG 44:12	lipid	865.5060
+187	PS 42:0	lipid	874.6117
+188	PS 44:12	lipid	878.5017
+189	SHexCer 40:1;O3	lipid	878.6070
+190	PG 44:5	lipid	879.5689
+191	IPC 40:0;O3	lipid	880.6207
+192	PI 38:6	lipid	881.5228
+193	PS 44:10	lipid	882.5257
+194	PI 38:5	lipid	883.5378
+195	PE 46:1	lipid	884.6676
+196	PI 38:4	lipid	885.5534
+197	Hex2Cer 36:2;O2	lipid	886.6121
+198	SHexCer 42:2;O2	lipid	888.6276
+199	SHexCer 42:1;O2	lipid	890.6416
+200	PI 38:1	lipid	891.6448
+201	PI 38:0	lipid	893.6301
+202	PS 44:0	lipid	902.6423
+203	SHexCer 42:2;O3	lipid	904.5981
+204	SHexCer 42:1;O3	lipid	906.6371
+205	PI 40:6	lipid	909.5538
+206	PI 40:5	lipid	911.5669
+207	Hex2Cer 38:1;O2	lipid	916.6585
+208	Hex2Cer 38:0;O2	lipid	918.6402
+209	IPC 44:0;O2	lipid	920.6499
+210	DGDG 36:9	lipid	929.5751
+211	IPC 44:0;O3	lipid	936.6885
+212	GM3(d18:1/18:0)	lipid	1179.7372
+213	GM3(d18:1/20:0)	lipid	1207.7685
+214	PI 62:11;O	lipid	1223.7672
+215	MIPC 52:3;O6	lipid	1252.8022
+216	MIPC 54:4;O5	lipid	1262.8253
+217	CL 70:1	lipid	1434.0666
+218	CL 72:2	lipid	1460.1080
+219	CL 74:5	lipid	1482.0801
+220	CL 74:2	lipid	1488.1340
+221	CL 76:6	lipid	1508.1024
+222	CL 76:2	lipid	1516.1713
+223	CL 78:7	lipid	1534.1189
+224	CL 84:12	lipid	1608.1388

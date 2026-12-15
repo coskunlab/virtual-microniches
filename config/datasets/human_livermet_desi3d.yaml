@@ -1,0 +1,17 @@
+name: human_livermet_desi3d
+dims: 3
+description: Human liver metastasis, 3D DESI-MSI, 51 serial sections + H&E (Oetjen et al. 2015, MetaboLights MTBLS282)
+channels: config/channels/human_livermet_desi3d.tsv
+msi:
+  file: lowres_stack.tif
+  um_per_px: 100.0
+guide:
+  file: guide.tif                    # H&E RGB
+  um_per_px: null                    # derived from meta.json bounding boxes
+section_meta: meta.json              # z_position_um per section
+registration: registration/transforms.json          # between H&E images
+registration_msi: registration_msi/transforms.json  # data/processed, scripts/10_register_3d_msi.py (preferred)
+masks:
+  tumor: tumor_mask.tif
+tissue_border: tissue_border.csv
+samples: {glob: "s??"}               # sections, z order from meta.json

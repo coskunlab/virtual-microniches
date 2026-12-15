@@ -1,0 +1,30 @@
+# Learned niche-structured cross-modal model, 2D. Development on clozapine only;
+# `model` is frozen before the single test run on the triomic AD series.
+experiment: crossmodal_2d
+guide: {channels: [1], sigmas_px: [0, 2, 6, 16], nuclear_prior_sigma_px: 2}   # ch1 = nuclear (H3 / H2A.X); ch0 never used
+exclude_targets: ["NF-L (Neurofilament Light)", "NEFL", "MBP", "MBP Dual-Labeled", "Histone H3", "Histone H2A.X",
+                  "Histone H2A.X Dual-Labeled", "Histone H2A.x"]
+sample_norm: true          # z-score inputs, guide features and targets within each sample, every method
+pca_dims: 32
+spatial_sigma_px: 2.0
+multiscale_sigmas_px: [2, 4, 8, 16]
+val_holdout: {frac: 0.1, block: 8, seed: 101}     # early stopping, training samples only
+dev:
+  dataset: mouse_brain_clozapine
+  samples: [dose0, dose_low, dose_high]
+  target_modalities: [protein]
+  grid:
+    - {}
+    - {K: 4}
+    - {K: 16}
+    - {width: 32}
+    - {dropout: 0.3}
+    - {crop: 64}
+    - {residual: true}
+    - {residual: true, K: 4}
+test:
+  dataset: mouse_brain_ad_triomic
+  samples: [ad1, ad2, wt1]
+  target_modalities: [protein, transcript]
+  seeds: [0, 1, 2]
+model: {K: 8, width: 64, dropout: 0.1, crop: 96, batch: 16, steps: 4000, lr: 0.001, weight_decay: 0.0001, val_every: 200}

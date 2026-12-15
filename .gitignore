@@ -1,0 +1,9 @@
+data/*
+!data/.gitkeep
+outputs/*
+!outputs/.gitkeep
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+Thumbs.db
+.DS_Store

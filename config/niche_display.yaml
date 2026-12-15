@@ -1,0 +1,44 @@
+# Display of the 2D lipid niches. Keys are cluster ids of the niches_condition run.
+# exclude: extra niches drawn as background and left out of legends and numbering (display only; run tables unchanged).
+# names: coarse anatomical names, assigned by eye from the grey NF-L check images (outputs/figures/niche_annotation/)
+#        plus the evidence tables.
+exclude:
+  mouse_brain_clozapine: [3]        # tissue edge and ventricle lining
+names:
+  mouse_brain_ad_triomic:
+    0: Cortical, hippocampal and cerebellar cell layers
+    2: Thalamus, midbrain and hindbrain
+    4: White matter and fibre tracts
+    5: Deep cortex, striatum and ventral forebrain
+  mouse_brain_clozapine:
+    0: Outer cortex, striatum and olfactory bulb
+    1: White matter and fibre tracts
+    5: Cerebellar cortex
+    6: Deep cortex and hippocampus
+    7: Thalamus, midbrain and hindbrain
+# 3D stack niches (all-measured stack of the Fig. 6 one-in-four run, seed 0; keys = cluster ids). Names state only the
+# measured share of the hand-drawn annotation (no pathologist review):
+# liver tumour share >= 0.3 Tumour-rich, < 0.1 Tumour-poor (numbered by share), parenchyma by histology (1 % tumour,
+# hepatocyte cords); colorectal stroma share >= 0.8 Stroma-rich, 0.2-0.8 Mixed, < 0.2 Stroma-poor.
+names_3d:
+  human_livermet_desi3d:
+    1: Liver parenchyma
+    4: Tumour-rich 1
+    7: Tumour-rich 2
+    0: Tumour-poor 1
+    6: Tumour-poor 2
+  human_crc_desi3d:
+    2: Stroma-rich 1
+    4: Stroma-rich 2
+    5: Mixed 1
+    0: Mixed 2
+    3: Stroma-poor
+# Own colours for the colorectal 3D niches, so no colour means two niches in one figure (Fig. 6; liver keeps the
+# palette). Stroma-rich = the two greens, mixed = amber / brown, stroma-poor = indigo.
+colors_3d:
+  human_crc_desi3d:
+    2: "#1baf7a"
+    4: "#008300"
+    5: "#eda100"
+    0: "#9a6a3a"
+    3: "#6250d6"

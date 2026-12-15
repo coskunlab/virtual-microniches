@@ -1,0 +1,12 @@
+# The 2D model as an anatomy-expected lipid baseline. Nothing tuned.
+experiment: niche_residuals
+condition_config: config/experiments/niches_condition.yaml
+reference_condition_run: outputs/runs/niches_condition/20261208_225110_one_rule_centred
+reference_specific_run: outputs/runs/niche_specific/20261208_225240_one_rule_centred
+pred_runs:
+  mouse_brain_ad_triomic: outputs/runs/niches_predicted/20261114_185229_predict_ad_triomic
+  mouse_brain_clozapine: outputs/runs/niches_predicted/20261114_185607_predict_clozapine
+seeds: [0, 1, 2]       # seed 0 decides
+n_perm: 2000
+n_boot: 2000
+alpha: 0.05

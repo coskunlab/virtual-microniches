@@ -1,0 +1,74 @@
+index	name	modality	mz
+0	AKT	protein	
+1	AB42	protein	
+2	APP	protein	
+3	CTSD	protein	
+4	GFAP	protein	
+5	GLUT1/SLC2A1	protein	
+6	GSK3B	protein	
+7	Histone H2A.X	protein	
+8	IBA-1/AIF1	protein	
+9	LC3A/MAP1LC3A	protein	
+10	MBP	protein	
+11	NeuN/RBFOX3	protein	
+12	NEFL	protein	
+13	NCSTN	protein	
+14	pGSK3B_S9	protein	
+15	pTau_S404	protein	
+16	pTau_T205	protein	
+17	PVALB	protein	
+18	RAB7A	protein	
+19	TUBB3	protein	
+20	SYN1	protein	
+21	SNCA_B	protein	
+22	ADRA1A	protein	
+23	SHexCer(d36:1) [M-H]- 806.5458	lipid	806.5458
+24	SHexCer(d38:1) [M-H]- 834.5771	lipid	834.5771
+25	SHexCer(d40:1) [M-H]- 862.6084	lipid	862.6084
+26	SHexCer(d40:2) [M-H]- 860.5927	lipid	860.5927
+27	SHexCer(d41:1) [M-H]- 876.6240	lipid	876.6240
+28	SHexCer(d41:2) [M-H]- 874.6084	lipid	874.6084
+29	SHexCer(d42:1) [M-H]- 890.6397	lipid	890.6397
+30	SHexCer(d42:2) [M-H]- 888.6240	lipid	888.6240
+31	SHexCer(d42:3) [M-H]- 886.6084	lipid	886.6084
+32	SHexCer(d43:2) [M-H]- 902.6397	lipid	902.6397
+33	SHexCer(d44:2) [M-H]- 916.6553	lipid	916.6553
+34	SHexCer(d44:3) [M-H]- 914.6397	lipid	914.6397
+35	HexCer(d34:1) [M-H]- 698.5576	lipid	698.5576
+36	HexCer(d36:1) [M-H]- 726.5889	lipid	726.5889
+37	HexCer(d38:1) [M-H]- 754.6202	lipid	754.6202
+38	HexCer(d40:1) [M-H]- 782.6515	lipid	782.6515
+39	HexCer(d42:1) [M-H]- 810.6828	lipid	810.6828
+40	HexCer(d42:2) [M-H]- 808.6672	lipid	808.6672
+41	PI 34:1 [M-H]- 835.5342	lipid	835.5342
+42	PI 36:1 [M-H]- 863.5655	lipid	863.5655
+43	PI 36:2 [M-H]- 861.5499	lipid	861.5499
+44	PI 36:4 [M-H]- 857.5186	lipid	857.5186
+45	PI 38:4 [M-H]- 885.5499	lipid	885.5499
+46	PI 38:5 [M-H]- 883.5342	lipid	883.5342
+47	PI 40:4 [M-H]- 913.5812	lipid	913.5812
+48	PI 40:5 [M-H]- 911.5655	lipid	911.5655
+49	PS 36:1 [M-H]- 788.5447	lipid	788.5447
+50	PS 36:2 [M-H]- 786.5291	lipid	786.5291
+51	PS 38:4 [M-H]- 810.5291	lipid	810.5291
+52	PS 38:5 [M-H]- 808.5134	lipid	808.5134
+53	PS 40:4 [M-H]- 838.5604	lipid	838.5604
+54	PS 40:5 [M-H]- 836.5447	lipid	836.5447
+55	PS 40:6 [M-H]- 834.5291	lipid	834.5291
+56	PS 42:8 [M-H]- 858.5291	lipid	858.5291
+57	PE 34:1 [M-H]- 716.5236	lipid	716.5236
+58	PE 36:1 [M-H]- 744.5549	lipid	744.5549
+59	PE 36:2 [M-H]- 742.5392	lipid	742.5392
+60	PE 38:4 [M-H]- 766.5392	lipid	766.5392
+61	PE 38:5 [M-H]- 764.5236	lipid	764.5236
+62	PE 40:4 [M-H]- 794.5705	lipid	794.5705
+63	PE 40:5 [M-H]- 792.5549	lipid	792.5549
+64	PE 40:6 [M-H]- 790.5392	lipid	790.5392
+65	PE 42:6 [M-H]- 818.5705	lipid	818.5705
+66	PE 42:7 [M-H]- 816.5549	lipid	816.5549
+67	PA 34:1 [M-H]- 673.4814	lipid	673.4814
+68	PA 36:1 [M-H]- 701.5127	lipid	701.5127
+69	PA 36:2 [M-H]- 699.4970	lipid	699.4970
+70	PA 38:4 [M-H]- 723.4970	lipid	723.4970
+71	PA 40:6 [M-H]- 747.4970	lipid	747.4970
+72	PA 42:8 [M-H]- 771.4970	lipid	771.4970

@@ -1,0 +1,5 @@
+# Nuclear density per lipid niche. No refit.
+experiment: niche_cells
+condition_run: outputs/runs/niches_condition/20261111_194305_centred
+headline_rel: 0.10            # |sample / reference - 1|
+zoom_um: 600                  # zoom window side (figure)

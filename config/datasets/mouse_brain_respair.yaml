@@ -1,0 +1,22 @@
+name: mouse_brain_respair
+dims: 2
+description: Same mouse brain, MALDI-IHC acquired at 20 um and 40 um (resolution ground truth)
+channels: config/channels/mouse_brain_respair.tsv
+msi:
+  file: maldi_ihc_resized_affine_downsampled.tif
+  um_per_px: 20.0
+guide:
+  file: fluorescence.tif
+  channels: [MBP, Histone H2A.X]   # verified (20um): ch0 vs MSI MBP r=0.86, ch1 vs H2A.X r=0.64
+  um_per_px: 2.6
+  dual_label:
+    MBP: "MBP"
+    Histone H2A.X: "Histone H2A.x"
+nuclei:
+  processed: nuclei_mesmer.tif      # data/processed/<ds>/<sample>/, built by scripts/02_segment_nuclei.py
+masks:
+  mbp: mbp_mask_binary.tif
+tissue_border: tissue_border.csv
+samples:
+  20um: {msi_um_per_px: 20.0}
+  40um: {msi_um_per_px: 40.0}

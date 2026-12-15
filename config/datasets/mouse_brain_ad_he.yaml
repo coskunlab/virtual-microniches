@@ -1,0 +1,27 @@
+name: mouse_brain_ad_he
+dims: 2
+description: MALDI-IHC 19-channel panel + dual IF + registered H&E, AD vs WT mouse brain
+channels: config/channels/mouse_brain_ad_he.tsv
+msi:
+  file: maldi_ihc_resized_affine_downsampled.tif
+  um_per_px: 20.0
+guide:
+  file: fluorescence.tif
+  channels: [MBP, Histone H2A.X]   # verified: ch0 vs MSI MBP r=0.87, ch1 vs H2A.X r=0.57
+  um_per_px: 2.6
+  dual_label:
+    MBP: "MBP Dual-Labeled"
+    Histone H2A.X: "Histone H2A.X Dual-Labeled"
+he:
+  file: he_resized_affine.tif         # registered onto fluorescence grid
+  sharp_file: he_resized_affine_sharp.tif
+  raw_file: he.tif
+  transform: he_affine_transform.json
+nuclei:
+  processed: nuclei_mesmer.tif      # data/processed/<ds>/<sample>/, built by scripts/02_segment_nuclei.py
+masks:
+  mbp: mbp_mask_binary.tif
+tissue_border: tissue_border.csv
+samples:
+  ad: {condition: AD}
+  wt: {condition: WT}

@@ -1,0 +1,13 @@
+# Pre-registered 3D held-out-section test.
+experiment: heldout_section_3d
+datasets:
+  human_crc_desi3d: {gap_factors: [1, 2, 5, 10]}       # 10 / 20 / 50 / 100 um spacing (subsampled)
+  human_livermet_desi3d: {gap_factors: [1]}            # native ~100 um
+methods: [nearest, neighbour_average, linear_z, pchip_z, gauss3d, pca_linear_z]
+tic_floor: 0.1
+min_weight: 0.5            # a predicted pixel needs >= this much tissue support in the source sections
+gauss3d:                   # selected by inner held-out sections (training sections only)
+  sigma_xy_px: [0, 0.5, 1]
+  sigma_z_rel: [0.5, 1, 2]  # x the gap (k x median section spacing)
+pca_dims: 20
+max_inner: 8               # inner held-out sections per outer section (evenly spaced), for selection
