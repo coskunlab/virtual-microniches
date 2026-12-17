@@ -217,15 +217,15 @@ spatial_panels(panels, f"he_fine_3d/maps_{ds}", ncols=4, panel_size=3.2, row_lab
                col_labels=["H&E", "Measured (withheld)", "Gaussian", "Virtual"], source_data=pd.DataFrame(src))
 print(pd.DataFrame(src))
 
-# ---- b: the reconstruction in 3D, drawn as Fig. 1e. One row per volume: liver (independent test, 100 um) and colorectal
+# ---- b: the reconstruction in 3D: one stack per row (as Fig. 1e) + the withheld section face on, 2 x 2. One row per volume: liver (independent test, 100 um) and colorectal
 # (used to design the model, 500 um). Section = median gain over the Gaussian (seed 0, rule as a); the five planes are
 # that section and the measured sections it was filled from (two on each side, spacing apart), on a common 100 um grid
 # through each section's affine (nearest pixel). Ion = the most spatially structured ion of that section (rule as a).
 # Maps saved by scripts/50 --save_maps (same frozen settings, rerun for these sections only; r checked against the run).
 import cv2
 from matplotlib.lines import Line2D
-from vimet.viz.images import msi_rgb
-from vimet.viz.plots import section_planes
+from vimet.viz.images import he_on_msi_aspect, msi_rgb
+from vimet.viz.plots import section_planes, spatial
 MAPS = [("Liver metastasis, 100 µm", "human_livermet_desi3d", sorted(H3.glob("*_maps_livermet_k1"))[-1]),
         ("Liver metastasis, 500 µm", "human_livermet_desi3d", sorted(H3.glob("*_maps_livermet_k5"))[-1]),
         ("Colorectal adenocarcinoma, 100 µm", "human_crc_desi3d", sorted(H3.glob("*_maps_crc_k1"))[-1])]
@@ -245,13 +245,13 @@ for row_, (rlab_, ds_, mrun) in enumerate(MAPS):
     pts = np.concatenate([vol_.coords_um(i, np.argwhere(Hd.data[i][1]).astype(float)) for i in win])
     ys = np.arange(pts[:, 0].min(), pts[:, 0].max() + Gu, Gu); xs = np.arange(pts[:, 1].min(), pts[:, 1].max() + Gu, Gu)
     YX = np.stack(np.meshgrid(ys, xs, indexing="ij"), -1).reshape(-1, 2)
-    SV = {k: np.full((len(win), len(ys), len(xs)), np.nan, np.float32) for k in ("meas", "model", "gauss")}
+    SV = {k: np.full((len(win), len(ys), len(xs)), np.nan, np.float32) for k in ("meas", "model")}
     for w, i in enumerate(win):
         mi = Hd.data[i][1]; rci = np.argwhere(mi)
         q = np.rint(vol_.to_pixel(i, YX)).astype(int)
         ok = (q[:, 0] >= 0) & (q[:, 0] < mi.shape[0]) & (q[:, 1] >= 0) & (q[:, 1] < mi.shape[1])
         tr = Hd.truth(i)[:, cc]
-        vals = {"meas": tr, "model": M["P"][:, cc] if i == tt else tr, "gauss": M["Pg"][:, cc] if i == tt else tr}
+        vals = {"meas": tr, "model": M["P"][:, cc] if i == tt else tr}
         for k, v_ in vals.items():
             a_ = np.full(mi.shape, np.nan, np.float32); a_[rci[:, 0], rci[:, 1]] = v_
             w_ = np.full(len(YX), np.nan, np.float32); w_[ok] = a_[q[ok, 0], q[ok, 1]]
@@ -266,29 +266,38 @@ for row_, (rlab_, ds_, mrun) in enumerate(MAPS):
     hl = win.index(tt)
     name_ = ion_label(ds_, Hd.vol.sections[tt].channels.name.iloc[cc])
     r_ = {k: float(np.corrcoef(M[k2][:, cc], M["Y"][:, cc])[0, 1]) for k, k2 in (("model", "P"), ("gauss", "Pg"))}
-    stk = [("Measured", "meas", []), ("Virtual", "model", [hl])]   # column titles on the first row only
-    for q_, (title_, k, fl_) in enumerate(stk):
-        S_ = SV[k][:, y0:y1, x0:x1]
-        tex = np.stack([msi_rgb(np.nan_to_num(S_[w], nan=lo3), lo3, hi3, tis[w]) for w in range(len(win))])
-        ax = fig.add_axes([0.02 + 0.44 * q_, 0.655 - 0.31 * row_, 0.46, 0.34], projection="3d")
-        section_planes(ax, SL, zz, Gu, rgb=tex, filled=fl_, highlight=hl, z_exaggeration=zex, elev=30,
-                       title=title_ if row_ == 0 else None)
-        if q_ == 1:                                                   # accuracy of the filled section, every row
-            ax.text2D(0.5, 0.93, f"r = {r_['model']:.2f}", transform=ax.transAxes, ha="center", va="bottom",
-                      fontsize=14)
-        if q_ == 0:
-            ax.text2D(0.13, 0.5, rlab_, transform=ax.transAxes, rotation=90, ha="center", va="center",
-                      fontsize=17, fontweight="bold")                 # row label as in the image grids
-            ax.text2D(0.175, 0.5, name_, transform=ax.transAxes, rotation=90, ha="center", va="center", fontsize=13)
-        if row_ == 0 and q_ == 0:
-            fig.legend(handles=[Line2D([], [], color="k", lw=0.8, label="MSI measured"),
-                               Line2D([], [], color="k", lw=0.8, ls=(0, (3, 2)), label="Withheld, virtual"),
-                               Line2D([], [], color="k", lw=2.0, label="Withheld section")],
-                      loc="upper center", bbox_to_anchor=(0.5, 0.02), ncol=3, frameon=False)  # key below the stacks (legend convention)
-        ax_last = ax
-    bb = ax_last.get_position()
+    # left: one stack, the withheld section in place as predicted (its four neighbours measured)
+    S_ = SV["model"][:, y0:y1, x0:x1]
+    tex = np.stack([msi_rgb(np.nan_to_num(S_[w], nan=lo3), lo3, hi3, tis[w]) for w in range(len(win))])
+    ax = fig.add_axes([0.02, 0.655 - 0.31 * row_, 0.46, 0.34], projection="3d")
+    section_planes(ax, SL, zz, Gu, rgb=tex, filled=[hl], highlight=hl, z_exaggeration=zex, elev=30)
+    ax.text2D(0.13, 0.5, rlab_, transform=ax.transAxes, rotation=90, ha="center", va="center",
+              fontsize=17, fontweight="bold")                         # row label as in the image grids
+    ax.text2D(0.175, 0.5, name_, transform=ax.transAxes, rotation=90, ha="center", va="center", fontsize=13)
+    # right: the withheld section face on (2 x 2), on its own MSI grid: H&E, measured, Gaussian, virtual; colours as the stack
+    def flat(v_):
+        o = np.full(mt.shape, np.nan, np.float32); o[rct[:, 0], rct[:, 1]] = v_ - np.median(v_)
+        return o
+    crop = (slice(rct[:, 0].min(), rct[:, 0].max() + 1), slice(rct[:, 1].min(), rct[:, 1].max() + 1))
+    he_, hs_ = he_on_msi_aspect(he_rgb(Hd.vol.sections[tt].guide), mt.shape)
+    he_c = he_[int(crop[0].start * hs_):int(crop[0].stop * hs_), int(crop[1].start * hs_):int(crop[1].stop * hs_)]
+    cells = [("H&E", dict(image=he_c, kind="he", um_per_px=Gu / hs_))] + [
+        (t_, dict(image=flat(M[k2][:, cc])[crop], kind="msi", mask=mt[crop], um_per_px=Gu, vmin=lo3, vmax=hi3, cbar=False))
+        for t_, k2 in (("Measured", "Y"), (f"Gaussian, r = {r_['gauss']:.2f}", "Pg"), (f"Virtual, r = {r_['model']:.2f}", "P"))]
+    CW, CH = 0.185, 0.185 * 11 / 15.5
+    for q_, (title_, kw_) in enumerate(cells):
+        axf = fig.add_axes([0.50 + (CW + 0.02) * (q_ % 2), 0.83 - 0.31 * row_ - (CH + 0.022) * (q_ // 2), CW, CH])
+        spatial(axf, title=title_, **kw_)
+        axf.set_title(title_, fontsize=14, pad=4)
+        if title_.startswith("Virtual"):                              # dashed frame = the dashed section of the stack
+            axf.add_patch(plt.Rectangle((0, 0), 1, 1, transform=axf.transAxes, fill=False, lw=2.2, ls=(0, (3, 2)),
+                                        ec="k", clip_on=False, zorder=8))
+    if row_ == 0:
+        fig.legend(handles=[Line2D([], [], color="k", lw=0.8, label="Measured section"),
+                            Line2D([], [], color="k", lw=2.0, ls=(0, (3, 2)), label="Withheld section, virtual")],
+                   loc="upper center", bbox_to_anchor=(0.5, 0.02), ncol=2, frameon=False)  # key below (legend convention)
     sm = plt.cm.ScalarMappable(cmap=plt.get_cmap("viridis"), norm=plt.Normalize(lo3, hi3))
-    fig.colorbar(sm, cax=fig.add_axes([bb.x1 + 0.03, bb.y0 + 0.3 * bb.height, 0.008, 0.35 * bb.height]),
+    fig.colorbar(sm, cax=fig.add_axes([0.905, 0.83 - 0.31 * row_ - (CH + 0.022) + 0.25 * CH, 0.008, 1.5 * CH]),
                  label="Abundance (log, centred)")
     bsrc.append(dict(volume=rlab_, section=Hd.vol.sections[tt].sample_id, ion=name_, r_model=r_["model"],
                      r_gauss=r_["gauss"], planes=";".join(Hd.vol.sections[i].sample_id for i in win), maps_run=mrun.name))

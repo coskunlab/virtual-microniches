@@ -4,8 +4,7 @@
 
 Panels (outputs/figures/subpixel_gallery/):
   overview_<brain>  measured MBP (20 µm) of the whole section with the numbered regions
-  regions_<brain>   one row per region: MBP measured | MBP sub-pixel | MBP immunofluorescence |
-                    H2A.X measured | H2A.X sub-pixel | H2A.X immunofluorescence; niche borders on the MSI panels
+  regions_<brain>   one row per region: MBP measured | sub-pixel | immunofluorescence; niche borders on the MSI panels
 Region rule (fixed before looking at the sub-pixel images): 400 µm windows at least 95 % inside the tissue (both grids) with < 10 % dark IF, ranked by
 the share of 20 µm pixels on a border between two niches; the top three that do not overlap.
 """
@@ -29,7 +28,7 @@ R = paths()["outputs"] / "runs" / "subpixel_2d"
 run = Path(args.display_run) if args.display_run else sorted(R.glob("*_display"))[-1]
 use_style()
 BRAIN = {"ad": "AD", "wt": "Wild type"}
-TG = {"MBP": "MBP", "Histone_H2A.X": "H2A.X"}
+TG = {"MBP": "MBP"}                                              # MBP only
 SIZE_UM, N_REG, MIN_TIS = 400.0, 3, 0.95
 
 
@@ -105,13 +104,13 @@ for sid in BRAIN:
             sub = X["subpixel"][R0:R0 + N, C0:C0 + N].astype(np.float32)
             lo, hi = np.percentile(np.concatenate([nat.ravel(), sub.ravel()]), [1, 99.5])
             panels.append(dict(image=nat, kind="msi", um_per_px=nu, vmin=lo, vmax=hi, cbar=False, boundaries=nl,
-                               boundary_px=1.0, name=f"{sid}_r{j + 1}_{g}_measured"))
-            panels.append(dict(image=sub, kind="msi", um_per_px=gu, vmin=lo, vmax=hi, cbar=g == "Histone_H2A.X",
-                               cbar_label="Intensity (scaled)", boundaries=nl, boundary_px=k,
+                               boundary_px=1.0, niche_names={q: f"Niche {q + 1}" for q in range(12)}, name=f"{sid}_r{j + 1}_{g}_measured"))
+            panels.append(dict(image=sub, kind="msi", um_per_px=gu, vmin=lo, vmax=hi, cbar=True,
+                               cbar_label="Intensity (scaled)",
                                name=f"{sid}_r{j + 1}_{g}_subpixel"))
-            panels.append(dict(image=if_one(X["IF"][R0:R0 + N, C0:C0 + N], TG[g]), kind="if", channels=["MBP", "H2A.X"], um_per_px=gu,
+            panels.append(dict(image=if_one(X["IF"][R0:R0 + N, C0:C0 + N], TG[g]), kind="if", channels=["MBP", None], um_per_px=gu,
                                name=f"{sid}_r{j + 1}_{g}_if"))
     cols = [f"{TG[g]}" + chr(10) + t for g in TG for t in ["Measured", "Sub-pixel", "IF"]]
-    plots.spatial_panels(panels, f"subpixel_gallery/regions_{sid}", ncols=6, panel_size=2.4, row_labels=labels,
-                         col_labels=cols, wspace=0.7, source_data=pd.DataFrame([x for x in rows_src if x["brain"] == sid]))
+    plots.spatial_panels(panels, f"subpixel_gallery/regions_{sid}", ncols=3, panel_size=2.4, row_labels=labels,
+                         col_labels=cols, wspace=0.35, source_data=pd.DataFrame([x for x in rows_src if x["brain"] == sid]))
 print(pd.DataFrame(rows_src).round(3).to_string())

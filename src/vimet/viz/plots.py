@@ -543,7 +543,7 @@ def _row_legend(ax, row, beside_cbar=False):
     for p in row:
         if p["kind"] == "if":
             for nm, col in zip(p["channels"][:2], [(1, 0, 0), (0, 1, 0)]):
-                if ("if", nm) not in seen:
+                if nm and ("if", nm) not in seen:                 # None: channel not shown
                     seen.add(("if", nm)); handles.append(Patch(facecolor=col, edgecolor=INK, lw=0.5, label=nm))
     if any(p.get("boundaries") is not None for p in row):
         from matplotlib.lines import Line2D

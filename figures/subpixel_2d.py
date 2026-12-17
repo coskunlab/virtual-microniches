@@ -1,4 +1,4 @@
-"""Sub-pixel output on dual-labelled targets.
+"""Sub-pixel output on MBP. H2A.X is only an input: the nuclei were segmented on its image, so it is not scored.
 
     python figures/subpixel_2d.py [--test_run ...]   (default: latest subpixel_2d *_test)
 
@@ -29,8 +29,8 @@ R = paths()["outputs"] / "runs" / "subpixel_2d"
 run = Path(args.test_run) if args.test_run else sorted(R.glob("*_test"))[-1]
 use_style()
 DS = "mouse_brain_ad_he"
-TG = {"MBP": "MBP", "Histone H2A.X": "H2A.X"}
-GUIDE = {"MBP": "H2A.X", "Histone H2A.X": "MBP"}
+TG = {"MBP": "MBP"}
+GUIDE = {"MBP": "H2A.X"}
 BRAIN = {"ad": "AD", "wt": "Wild type"}
 ZOOM = 154                               # 400 µm at 2.6 µm per pixel (display only; scores use the full crop)
 EX = 0                                   # crop index shown per brain and target (all crops in the source data)
@@ -43,8 +43,8 @@ def if_one(img, protein):
     return np.stack([img, z] if protein == "MBP" else [z, img])
 
 
-sc = pd.read_csv(run / "tables/scores.csv")
-cr = pd.read_csv(run / "tables/crops.csv")
+sc = pd.read_csv(run / "tables/scores.csv").query("target == 'MBP'")
+cr = pd.read_csv(run / "tables/crops.csv").query("target == 'MBP'")
 
 # a: example crops
 panels, rows = [], []
@@ -53,7 +53,7 @@ for sid in ["ad", "wt"]:
         Z = np.load(run / "crops" / f"{sid}_{g.replace(' ', '_')}_{EX}.npz")
         q0 = (Z["IF"].shape[0] - ZOOM) // 2                        # central 400 µm of the scored crop
         X = {key: Z[key][q0:q0 + ZOOM, q0:q0 + ZOOM] for key in ["IF", "bicubic", "subpixel", "guide"]}
-        rows.append(BRAIN[sid] + chr(10) + TG[g])
+        rows.append(BRAIN[sid])
         lo, hi = np.percentile(np.concatenate([X["bicubic"].ravel(), X["subpixel"].ravel()]), [1, 99.5])
         panels.append(dict(image=if_one(X["IF"], TG[g]), kind="if", channels=["MBP", "H2A.X"], um_per_px=2.6, name=f"{sid}_{g}_if"))
         panels.append(dict(image=if_one(X["guide"], GUIDE[g]), kind="if", channels=["MBP", "H2A.X"], um_per_px=2.6, name=f"{sid}_{g}_guide"))
@@ -61,7 +61,7 @@ for sid in ["ad", "wt"]:
             panels.append(dict(image=X[key], kind="msi", um_per_px=2.6, vmin=lo, vmax=hi, cbar_label="Intensity",
                                name=f"{sid}_{g}_{key}"))
 plots.spatial_panels(panels, "subpixel_2d/crops", ncols=4, panel_size=2.6, wspace=0.12, row_labels=rows,
-                     col_labels=["Target IF", "Input IF", "Bicubic", "Sub-pixel"],
+                     col_labels=["MBP IF (scored)", "H2A.X IF (input)", "Bicubic", "Sub-pixel"],
                      source_data=cr)
 
 # b: spatial scales, sub-pixel vs bicubic
@@ -81,7 +81,7 @@ plots.box(ax, d, "Scale", "spearman_rho", hue="Method", order=order)
 plots.brackets(ax, order, [((s, "Sub-pixel"), (s, "Bicubic"), p) for s, _, p in br],
                ymax=float(d.spearman_rho.max()), hue_offsets=plots._hue_offsets(order, ["Sub-pixel", "Bicubic"]))
 ax.set_xlabel("Spatial scale")
-ax.set_ylabel("Rank correlation with\nimmunofluorescence")
+ax.set_ylabel("Rank correlation with\nMBP immunofluorescence")
 save_figure(fig, "subpixel_2d/bands", source_data=d)
 
 # c: IF-input controls, whole image
@@ -94,26 +94,20 @@ cb = [("Real", o, wilcoxon(pc["Real"], pc[o], alternative="greater").pvalue) for
 fig, ax = plt.subplots(figsize=(4.2, 4.0))
 plots.box(ax, c, "IF input", "spearman_rho", order=gord, brackets=cb)
 ax.set_xlabel("IF input")
-ax.set_ylabel("Rank correlation with\nimmunofluorescence")
+ax.set_ylabel("Rank correlation with\nMBP immunofluorescence")
 save_figure(fig, "subpixel_2d/controls", source_data=c)
 print("bands:", [(s, f"{p:.2g}") for s, _, p in br], "controls:", [(o, f"{p:.2g}") for _, o, p in cb])
 
-# Supplementary Fig. 13e: border placement against the IF border
+# Supplementary Fig. 17: border placement against the IF border
 BR = paths()["outputs"] / "runs" / "subpixel_borders"
 brun = sorted(BR.glob("*_test"))[-1]
-bd = pd.read_csv(brun / "tables" / "borders.csv")
+bd = pd.read_csv(brun / "tables" / "borders.csv").query("target == 'MBP'").copy()
 bd["Method"] = bd.method.map({"subpixel": "Sub-pixel", "bicubic": "Bicubic"})
 bd["Protein"] = bd.target.str.replace("Histone_", "", regex=False)
 pb = bd.pivot_table(index=["sample", "target", "crop"], columns="Method", values="border_distance_um")
 p_b = wilcoxon(pb["Sub-pixel"], pb["Bicubic"], alternative="less").pvalue
 dd = (pb["Sub-pixel"] - pb["Bicubic"]).rename("difference_um").reset_index()
 dd["Protein"] = dd.target.str.replace("Histone_", "", regex=False)
-fig, ax = plt.subplots(figsize=(3.4, 4.0))
-ax.axhline(0, color="0.6", lw=0.8, zorder=0)
-plots.box(ax, dd, "Protein", "difference_um", order=["MBP", "H2A.X"], title=plots.format_p(p_b) + " (all 16 regions)")
-ax.set_xlabel("")
-ax.set_ylabel("Border distance, sub-pixel\nminus bicubic (µm)")
-save_figure(fig, "subpixel_2d/borders", source_data=dd)
 print("borders P", f"{p_b:.2g}")
 
 # ---------------- Supplementary Fig. 14: placement of tissue borders ----------------
@@ -169,11 +163,3 @@ for _, rr in pb.iterrows():
 ax.set_xlabel("")
 ax.set_ylabel("Distance to the border in the\nimmunofluorescence (µm)")
 save_figure(fig, "subpixel_borders/pairs", source_data=bd)
-
-# c: difference per protein (as computed above)
-fig, ax = plt.subplots(figsize=(3.4, 4.0))
-ax.axhline(0, color="0.6", lw=0.8, zorder=0)
-plots.box(ax, dd, "Protein", "difference_um", order=["MBP", "H2A.X"], title=plots.format_p(p_b) + " (all 16 regions)")
-ax.set_xlabel("")
-ax.set_ylabel("Border distance, sub-pixel\nminus bicubic (µm)")
-save_figure(fig, "subpixel_borders/difference", source_data=dd)

@@ -31,6 +31,7 @@ run = sorted((R / "niches_he").glob("*_full"))[-1]
 use_style()
 DS = {"human_livermet_desi3d": "Liver metastasis", "human_crc_desi3d": "Colorectal adenocarcinoma"}
 EDGE_PX, EDGE_FRAC, N_SEC = 3, 0.5, 3
+NAMES = {k: f"Niche {k + 1}" for k in range(50)}              # numbered from 1 on figures
 
 
 def edge_niches(maps):
@@ -73,9 +74,9 @@ for ds, name in DS.items():
         pct = 100 * float((g2[inner] != g3[inner]).mean())
         rows[-1]["pct_differ"] = pct
         g2[np.isin(g2, list(e2))] = -2
-        top.append(dict(image=g2, kind="niche", um_per_px=100.0, excluded_label="Edge niche",
-                        title=f"Section {int(s[1:])}, single section (ARI {ari:.2f})", name=f"single_{s}"))
-        bottom.append(dict(image=diff, kind="niche", um_per_px=100.0, light_label="Same niche as 3D",
+        top.append(dict(image=g2, kind="niche", um_per_px=100.0, niche_names=NAMES, excluded_label="Edge niche",
+                        title=f"Section {int(s[1:])} alone, ARI {ari:.2f}", name=f"single_{s}"))
+        bottom.append(dict(image=diff, kind="niche", um_per_px=100.0, niche_names=NAMES, light_label="Same niche as 3D",
                            title=f"Section {int(s[1:])}, differs from 3D: {pct:.0f}%", name=f"differs_{s}"))
     plots.spatial_panels(top + bottom, f"niches_single_section/maps_{ds}", ncols=N_SEC, panel_size=4.2,
                          suptitle=name, source_data=pd.DataFrame(rows))

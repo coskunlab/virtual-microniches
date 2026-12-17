@@ -99,9 +99,9 @@ Code: `src/vimet/eval/barcode.py`, `figures/niche_signature.py`, `figures/niche_
 - **Sparse 3D acquisition.** Niches of a whole volume from a fraction of its sections
   (`scripts/53_half_acquisition_3d.py`).
 - **Detail below the MSI pixel.** A second, smaller network refines a measured 20 µm image to the 2.6 µm IF grid, so
-  that its average over each MSI pixel still equals the measurement. It was tested on two proteins, MBP and histone
-  H2A.X, whose own IF is the ground truth (`src/vimet/subpixel/`, `scripts/50_subpixel_2d.py`,
-  `scripts/60_subpixel_apply.py`).
+  that its average over each MSI pixel still equals the measurement. It was tested on MBP, whose own IF is the
+  ground truth. Histone H2A.X is used only as an input, because the nuclei were segmented from its IF
+  (`src/vimet/subpixel/`, `scripts/50_subpixel_2d.py`, `scripts/60_subpixel_apply.py`).
 
 ## Getting started
 
@@ -191,7 +191,7 @@ Supplementary Data 1 is written by `figures/barcode_key.py`.
 ## Citation
 
 If you use ViMET, please cite *Multimodal virtual microniches enable microenvironmental metabotyping in 2D and 3D
-spatial metabolomics* (manuscript submitted).
+spatial metabolomics* (manuscript in preparation).
 
 ## Licence
 
