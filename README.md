@@ -191,7 +191,7 @@ Supplementary Data 1 is written by `figures/barcode_key.py`.
 ## Citation
 
 If you use ViMET, please cite *Multimodal virtual microniches enable microenvironmental metabotyping in 2D and 3D
-spatial metabolomics* (manuscript in preparation).
+spatial metabolomics* (manuscript submitted).
 
 ## Licence
 
